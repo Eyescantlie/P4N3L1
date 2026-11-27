@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PANEL SDHDSJJJSKSDA DASDA</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --divider:#eef1f5;
+  --ring:#cbd5e1; --avatar-bg:#0f172a; --avatar-fg:#ffffff;
+  --danger:#b91c1c; --danger-bg:#fdecec; --refund:#b45309; --refund-bg:#fef6e7; --deposit:#047857; --deposit-bg:#e8f7f0;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f17; --card:#131a26; --text:#f1f5f9; --muted:#94a3b8; --border:#243044; --divider:#1c2636;
+    --ring:#334155; --avatar-bg:#e2e8f0; --avatar-fg:#0f172a;
+    --danger:#f87171; --danger-bg:#321416; --refund:#fbbf24; --refund-bg:#2a2210; --deposit:#34d399; --deposit-bg:#0f2a21;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f17; --card:#131a26; --text:#f1f5f9; --muted:#94a3b8; --border:#243044; --divider:#1c2636;
+  --ring:#334155; --avatar-bg:#e2e8f0; --avatar-fg:#0f172a;
+  --danger:#f87171; --danger-bg:#321416; --refund:#fbbf24; --refund-bg:#2a2210; --deposit:#34d399; --deposit-bg:#0f2a21;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+#flagCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(5,8,30,.65) 100%),linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))}
+
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;
+  background-color:#3c3b6e;position:relative;color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.page-title{margin:0;max-width:100%;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);
+  font-size:clamp(15px,3.6vw,24px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;line-height:1.35;overflow-wrap:anywhere}
+.page-title .t-sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:rgba(255,255,255,.85);font-size:9px;letter-spacing:.5em;text-indent:.5em}
+.page-title .t-sub::before,.page-title .t-sub::after{content:"";height:1px;width:clamp(28px,12vw,90px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7))}
+.page-title .t-sub::after{transform:scaleX(-1)}
+.panel{--card:#1e40af;--text:#ffffff;--muted:#c3d6ff;--border:rgba(255,255,255,.22);--divider:rgba(255,255,255,.16);
+  --ring:rgba(255,255,255,.55);--avatar-bg:#ffffff;--avatar-fg:#1e3a8a;--bg:rgba(7,18,66,.35);
+  --danger:#fecaca;--danger-bg:rgba(220,38,38,.38);--refund:#fde68a;--refund-bg:rgba(245,158,11,.28);
+  --deposit:#a7f3d0;--deposit-bg:rgba(16,185,129,.28);
+  width:100%;max-width:720px;background:linear-gradient(160deg,#2563eb,#1e40af);color:var(--text);border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden}
+.profile{padding:32px 24px 48px;text-align:left}
+.avatar-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 18px}
+.status{white-space:nowrap;text-align:left;padding:8px 12px;border-radius:10px;background:var(--danger-bg);color:var(--danger)}
+.status-group{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.status.current{background:var(--refund-bg);color:var(--refund)}
+.status .s-label{display:block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.status .s-value{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;margin-top:2px}
+.status .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.edit-btn{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.edit-btn:hover{background:var(--divider)}
+.edit-btn:focus-visible,.editor input:focus-visible,.editor button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.edit-btn svg{width:14px;height:14px}
+.editor-card{max-width:460px;margin-top:56px;border-radius:14px}
+.editor .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.editor .fields .wide{grid-column:1 / -1}
+.editor .field{margin:0}
+@media (max-width:520px){.editor .fields{grid-template-columns:1fr}}
+.editor label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.editor input{width:100%;padding:10px 12px;font:inherit;font-size:14px;color:var(--text);background:var(--bg);
+  border:1px solid var(--border);border-radius:8px}
+.editor .row{display:flex;gap:8px;margin-top:8px}
+.editor button{flex:1;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;
+  border:1px solid var(--border);background:var(--card);color:var(--text)}
+.editor button.primary{background:var(--avatar-bg);color:var(--avatar-fg);border-color:var(--avatar-bg)}
+.editor input::placeholder{color:var(--muted);opacity:.8}
+.slider-row{display:flex;align-items:center;gap:14px}
+.slider-row input[type=range]{flex:1;width:auto;padding:0;height:28px;background:transparent;border:0;accent-color:#34d399;cursor:pointer}
+.slider-row input[type=number]{width:96px;flex:none;text-align:center}
+.editor .msg{font-size:12px;color:var(--refund);margin:8px 0 0;min-height:1em}
+.avatar{width:128px;height:128px;flex:none;border-radius:50%;margin:0;display:flex;align-items:center;justify-content:center;
+  font-size:44px;font-weight:600;letter-spacing:.02em;color:var(--avatar-fg);background:var(--avatar-bg);
+  border:3px solid var(--card);box-shadow:0 0 0 1px var(--ring);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px;word-break:break-word}
+.username{font-size:19px;color:var(--muted);margin:0;word-break:break-word}
+@media (max-width:640px){.avatar{width:104px;height:104px;font-size:36px}.name{font-size:27px}.username{font-size:17px}}
+.panel:not(.editor-card){position:relative}
+.profile{position:relative}
+.stamp{position:absolute;right:10px;bottom:4px;width:140px;height:140px;transform:rotate(-14deg);
+  color:#ffd6d6;opacity:.6;pointer-events:none;mix-blend-mode:normal}
+.stamp-img{object-fit:contain;opacity:.9}
+.stamp text{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:.12em;fill:currentColor}
+@media (max-width:640px){.stamp{width:110px;height:110px;right:12px;bottom:8px;opacity:.5}}
+.panel-body{display:grid;grid-template-columns:1fr 1fr}
+.panel-body > .divider{display:none}
+.panel-body > .stats{border-left:1px solid var(--divider)}
+@media (max-width:640px){
+  .panel-body{grid-template-columns:1fr}
+  .panel-body > .divider{display:block}
+  .panel-body > .stats{border-left:0}
+}
+.divider{height:1px;background:var(--divider)}
+.stats{display:grid;grid-template-columns:1fr}
+.stat{padding:20px 22px}
+.stat + .stat{border-top:1px solid var(--divider)}
+.label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.icon{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon svg{width:13px;height:13px}
+.refund .icon{background:var(--refund-bg);color:var(--refund)}
+.deposit .icon{background:var(--deposit-bg);color:var(--deposit)}
+.metric-container,.wallet-container{margin-top:14px;padding:15px 16px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(5,18,62,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.metric-caption,.wallet-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.metric-container .value{margin-top:7px;font-size:clamp(25px,5vw,34px);font-weight:750;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere}
+.deposit-metric{border-left:3px solid var(--deposit)}
+.refund-metric{border-left:3px solid var(--refund)}
+.wallet-container{background:rgba(255,255,255,.09)}
+.wallet-id{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(23px,5vw,30px);font-weight:800;letter-spacing:.08em;color:var(--text);overflow-wrap:anywhere}
+.cap-icon{flex:none;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16)}
+.cap-icon svg{width:14px;height:14px}
+.cap-deposit{background:var(--deposit-bg);color:var(--deposit)}
+.cap-refund{background:var(--refund-bg);color:var(--refund)}
+.cap-bank{background:rgba(255,255,255,.14);color:#e0ecff}
+.refund-note{margin-top:8px;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.wallet{margin-top:12px;font-size:13px;line-height:1.5}
+.wallet .w-label{font-weight:600;color:var(--muted)}
+.wallet .w-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);word-break:break-all}
+.wallet-options{margin-top:12px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;
+  color:var(--text);background:var(--bg);border:1px solid var(--border)}
+button.chip{font-family:inherit;cursor:pointer;transition:background .15s,transform .15s}
+button.chip:hover{background:var(--divider);transform:translateY(-1px)}
+button.chip.active:hover{background:var(--avatar-bg)}
+button.chip:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.w-hint{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.progress{margin-top:18px}
+    .progress.is-hidden{display:none}
+    .progress-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .switch-control{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+    .switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+    .switch-track{position:relative;width:34px;height:19px;border-radius:999px;background:#64748b;transition:background .2s;flex:none}
+    .switch-track::after{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .2s}
+    .switch-control input:checked + .switch-track{background:#10b981}
+    .switch-control input:checked + .switch-track::after{transform:translateX(15px)}
+    .switch-control input:focus-visible + .switch-track{outline:2px solid #fff;outline-offset:3px}
+    .switch-state{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted);min-width:24px}
+.p-head{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-bottom:12px}
+.p-label{font-weight:600;color:var(--muted)}
+.p-pct{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.p-track{height:22px;border-radius:999px;background:var(--divider);overflow:hidden;box-shadow:0 0 18px rgba(125,211,252,.35)}
+.p-fill{position:relative;overflow:hidden;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%),linear-gradient(90deg,#7dd3fc,#34d399);
+  box-shadow:0 0 14px rgba(52,211,153,.75);transition:width .5s ease}
+.p-fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:translateX(-120%) skewX(-20deg);animation:shine 2.2s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(420%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){.p-fill::after{animation:none;display:none}}
+.value{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-top:10px;font-variant-numeric:tabular-nums;word-break:break-word}
+/* compact customization card */
+.editor{padding:14px 16px 16px;text-align:left}
+.editor label{font-size:11px;margin-bottom:4px}
+.editor input{padding:7px 10px;font-size:13px;border-radius:7px}
+.editor button{padding:7px 10px;font-size:12px}
+.editor .fields{gap:10px;margin-bottom:10px}
+.editor .row{margin-top:4px}
+.slider-row{gap:10px}
+.slider-row input[type=range]{height:22px}
+.slider-row input[type=number]{width:76px}
+.editor .msg{margin-top:6px}
+/* wallet option picker */
+.editor .picker{display:flex;flex-wrap:wrap;gap:6px}
+.editor .picker button{flex:none;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:.02em;background:var(--bg)}
+.editor .picker button[aria-checked="true"]{background:var(--avatar-bg);color:var(--avatar-fg);border-color:var(--avatar-bg)}
+.editor .picker button[aria-checked="true"]::before{content:"\2713\00a0"}
+.chip.active{background:var(--avatar-bg);color:var(--avatar-fg);border-color:var(--avatar-bg)}
+/* ===== Stage + holo info container ===== */
+html{overflow-x:hidden}
+.stage{position:relative;left:0;width:100%;max-width:720px;transition:left .6s cubic-bezier(.22,1,.36,1)}
+.stage > .panel{transition:box-shadow .5s ease}
+.stage.open > .panel{box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 70px rgba(56,189,248,.28)}
+
+/* beam (the "cone" from the chip to the container) */
+.beam{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5;
+  filter:drop-shadow(0 0 5px rgba(103,232,249,.9));opacity:0;transition:opacity .25s ease}
+.beam.on{opacity:1}
+.beam .b-fill{opacity:0;transition:opacity .6s ease .2s}
+.beam.on .b-fill{opacity:1}
+.beam .b-line{stroke:#c8f7ff;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.beam.on .b-line{animation:beamDraw .55s cubic-bezier(.3,.7,.2,1) forwards}
+.beam .b-ring{fill:none;stroke:#e6fcff;stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0}
+.beam.on .b-ring{animation:ringOut 1.8s ease-out infinite}
+.beam .b-ring.r2{animation-delay:.9s !important}
+.beam .b-dot{fill:#fff;opacity:0}
+.beam.on .b-dot{opacity:1;transition:opacity .2s .6s}
+@keyframes beamDraw{to{stroke-dashoffset:0}}
+@keyframes ringOut{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+
+/* chip that is currently feeding the beam */
+button.chip.firing{border-color:#a5f3fc;animation:chipPing 1.6s ease-out infinite}
+@keyframes chipPing{0%{box-shadow:0 0 0 0 rgba(165,243,252,.75)}70%{box-shadow:0 0 0 10px rgba(165,243,252,0)}100%{box-shadow:0 0 0 0 rgba(165,243,252,0)}}
+
+/* sparks */
+.spark{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#e0fbff;
+  box-shadow:0 0 8px #67e8f9,0 0 14px rgba(103,232,249,.7);z-index:7;pointer-events:none;animation:spark .8s ease-out forwards}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+/* the container itself */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.holo{position:absolute;top:-10px;left:calc(100% + var(--gap,40px));width:var(--hw,340px);height:auto;min-height:calc(100% + 20px);max-height:min(88vh,920px);z-index:6;
+  display:flex;flex-direction:column;padding:20px 20px 16px;border-radius:16px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(56,189,248,.28),transparent 60%),linear-gradient(160deg,#2563eb,#14307f 70%,#0f2260);
+  box-shadow:0 0 0 1px rgba(165,243,252,.28),0 0 46px rgba(56,189,248,.4),0 24px 60px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transform:translateX(-30px) scale(.9);transform-origin:left center;
+  transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s}
+.holo.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .28s,transform .6s cubic-bezier(.22,1.2,.36,1) .28s,visibility 0s}
+/* spinning light border */
+.holo::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--ang),transparent 0 55%,rgba(103,232,249,.9) 78%,#fff 88%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 3.4s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+/* grid backdrop */
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+  background-image:linear-gradient(rgba(255,255,255,.7) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.7) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 0% 0%,#000,transparent 75%);mask-image:radial-gradient(circle at 0% 0%,#000,transparent 75%)}
+.holo-scan{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.holo-scan::after{content:"";position:absolute;left:0;right:0;top:-90px;height:90px;
+  background:linear-gradient(180deg,transparent,rgba(103,232,249,.22),transparent);animation:sweep 3.4s linear infinite}
+@keyframes sweep{to{top:100%}}
+.hc{position:absolute;width:14px;height:14px;border:2px solid #a5f3fc;z-index:4;pointer-events:none;filter:drop-shadow(0 0 4px #67e8f9)}
+.hc.tl{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.hc.tr{top:8px;right:8px;border-left:0;border-bottom:0;border-top-right-radius:6px}
+.hc.bl{bottom:8px;left:8px;border-right:0;border-top:0;border-bottom-left-radius:6px}
+.hc.br{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.mote{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:rgba(190,245,255,.9);box-shadow:0 0 6px #67e8f9;
+  z-index:1;pointer-events:none;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-520px);opacity:0}}
+
+.holo-head{position:relative;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.holo-eyebrow{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc}
+.holo-eyebrow .live{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.8);animation:livePing 1.5s ease-out infinite}
+@keyframes livePing{0%{box-shadow:0 0 0 0 rgba(52,211,153,.8)}100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.holo-title{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em;text-shadow:0 0 18px rgba(103,232,249,.55)}
+.holo-title.glitch{animation:glitch .75s steps(1) 1}
+@keyframes glitch{
+  0%{text-shadow:3px 0 #f0abfc,-3px 0 #67e8f9;transform:translateX(-3px) skewX(-10deg)}
+  15%{text-shadow:-3px 0 #f0abfc,3px 0 #67e8f9;transform:translateX(3px)}
+  30%{text-shadow:2px 0 #f0abfc,-2px 0 #67e8f9;transform:translateX(-1px) skewX(6deg)}
+  45%{text-shadow:-2px 0 #f0abfc,2px 0 #67e8f9;transform:translateX(2px)}
+  60%{text-shadow:1px 0 #f0abfc,-1px 0 #67e8f9;transform:none}
+  100%{text-shadow:0 0 18px rgba(103,232,249,.55);transform:none}}
+.holo-close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);
+  color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s,transform .2s}
+.holo-close:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
+.holo-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.holo-body{position:relative;z-index:5;flex:1;min-height:0;overflow-y:auto;padding-right:4px}
+.holo-body p{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:#e6f2ff}
+.holo-body p:last-child{margin-bottom:0}
+.holo-body .r{visibility:hidden}
+.holo-body p.typing .t::after{content:"\258D";margin-left:2px;color:#67e8f9;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.holo-foot{position:relative;z-index:5;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(190,235,255,.75)}
+
+/* narrow screens: bottom sheet instead of side container */
+.about-scrim{position:fixed;inset:0;z-index:50;background:rgba(5,8,30,.55);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.about-scrim.open{opacity:1;visibility:visible;transition:opacity .25s ease}
+.holo.sheet{position:fixed;z-index:60;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;max-height:78vh;border-radius:20px 20px 0 0;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transform-origin:center bottom}
+.holo.sheet.open{transform:none;transition:opacity .25s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){
+  .stage,.holo,.holo.open,.beam .b-fill{transition:none}
+  .holo::before,.holo-scan::after,.mote,.beam .b-ring,button.chip.firing,.holo-title.glitch{animation:none}
+  .beam .b-line{animation:none !important;stroke-dashoffset:0}
+}
+/* compact customization box, pinned bottom-left */
+.editor-card{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:290px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);margin:0;border-radius:12px;overflow-y:auto;z-index:40;
+  box-shadow:0 8px 28px rgba(0,0,0,.5);scrollbar-width:thin}
+.editor-card .editor{padding:10px 12px 12px}
+.editor-card .editor label{font-size:9.5px;margin-bottom:3px;letter-spacing:.05em}
+.editor-card .editor input{padding:5px 8px;font-size:11.5px;border-radius:6px}
+.editor-card .editor .fields{gap:7px;margin-bottom:8px}
+.editor-card .editor button{padding:5px 6px;font-size:10.5px;border-radius:6px}
+.editor-card .editor .picker{gap:4px}
+.editor-card .editor .picker button{padding:3px 8px;font-size:10.5px}
+.editor-card .slider-row{gap:8px}
+.editor-card .slider-row input[type=number]{width:58px}
+.editor-card .editor .row{gap:5px}
+.editor-card .editor .msg{font-size:10.5px;margin-top:4px}
+.ed-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 12px;border:0;background:rgba(255,255,255,.08);
+  color:#fff;font:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ed-toggle:hover{background:rgba(255,255,255,.15)}
+.ed-toggle svg{transition:transform .2s}
+.editor-card.collapsed .ed-toggle svg{transform:rotate(180deg)}
+.editor-card.collapsed #editor{display:none}
+.editor-card.collapsed{width:150px}
+@media (max-width:700px){
+  .editor-card{position:static;width:100%;max-width:460px;max-height:none;overflow:visible}
+}
+
+/* Refined percentage visibility control */
+.editor .progress-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:2px;padding:13px 14px;border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;background:rgba(8,25,78,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.editor .toggle-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.editor .toggle-title{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--text)}
+.editor .toggle-description{font-size:11px;line-height:1.4;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.editor .switch-control{display:inline-flex;align-items:center;gap:9px;flex:none;cursor:pointer}
+.editor .switch-control input{position:absolute;width:1px;height:1px;opacity:0}
+.editor .switch-track{width:48px;height:27px;border-radius:999px;background:rgba(148,163,184,.55);
+  border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.18);
+  transition:background .22s ease,border-color .22s ease;}
+.editor .switch-track::after{top:3px;left:3px;width:19px;height:19px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.editor .switch-control input:checked + .switch-track{background:#10b981;border-color:rgba(167,243,208,.8)}
+.editor .switch-control input:checked + .switch-track::after{transform:translateX(21px)}
+.editor .switch-control input:focus-visible + .switch-track{outline:3px solid rgba(165,243,252,.9);outline-offset:3px}
+.editor .switch-state{min-width:25px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#a7f3d0;text-align:right}
+.editor .switch-control input:not(:checked) ~ .switch-state{color:#cbd5e1}
+@media(max-width:420px){.editor .progress-toggle-row{align-items:flex-start}.editor .toggle-description{max-width:220px}}
+@media(prefers-reduced-motion:reduce){.editor .switch-track,.editor .switch-track::after{transition:none}}
+
+
+/* Compact layout: reduce card height and keep the profile section balanced */
+.panel{max-width:660px}
+.panel-body{align-items:stretch}
+.profile{padding:20px 18px 26px;min-width:0}
+.avatar-wrap{gap:9px 12px;margin-bottom:13px}
+.avatar{width:88px;height:88px;font-size:32px}
+.name{font-size:25px;margin-bottom:4px}
+.username{font-size:15px}
+.stat{padding:14px 16px;min-width:0}
+.metric-container,.wallet-container{margin-top:9px;padding:10px 12px;border-radius:10px}
+.metric-caption,.wallet-caption{font-size:9px;letter-spacing:.055em}
+.metric-container .value{margin-top:5px;font-size:clamp(21px,3.8vw,27px)}
+.wallet-id{margin-top:4px;font-size:clamp(19px,3.5vw,24px)}
+.refund-note{margin-top:5px;font-size:11px}
+.wallet-options{margin-top:8px;font-size:12px}
+.chips{gap:5px;margin-top:5px}
+@media(max-width:640px){
+  .profile{padding:17px 16px 20px}
+  .avatar{width:76px;height:76px;font-size:28px}
+  .name{font-size:23px}
+  .stat{padding:13px 14px}
+  .metric-container .value{font-size:24px}
+  .wallet-id{font-size:21px}
+}
+
+
+
+/* ===== Profile card: ONE consolidated layout =====
+   avatar   | status badges
+   identity (name + @username, full width)
+   reports  | stamp                                  */
+.panel-body > .profile{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:
+    "avatar   status"
+    "identity identity"
+    "reports  reports"
+    "stamp    stamp";
+  grid-template-rows:auto auto auto 1fr;
+  gap:12px;
+  align-content:start;
+  align-items:stretch;
+  min-width:0;
+  padding:22px 20px;
+  text-align:left;
+}
+.profile-heading{display:contents}
+
+.profile-heading .avatar{
+  grid-area:avatar;
+  justify-self:center;align-self:center;
+  width:112px;height:112px;margin:0;
+  font-size:34px;
+  border:3px solid rgba(255,255,255,.9);
+  box-shadow:0 0 0 4px rgba(147,197,253,.22),0 8px 18px rgba(2,10,40,.22);
+}
+
+.profile-heading .identity{
+  grid-area:identity;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;
+  min-width:0;padding:12px 14px;
+  border:1px solid rgba(255,255,255,.22);border-radius:12px;
+  background:rgba(5,18,62,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.profile-heading .name{
+  width:100%;margin:0;padding:0;text-align:left;
+  font-size:clamp(20px,2.4vw,24px);line-height:1.2;overflow-wrap:anywhere;
+}
+.profile-heading .username{
+  width:100%;margin:0;padding:0;text-align:left;
+  font-size:14px;line-height:1.35;color:rgba(255,255,255,.78);overflow-wrap:anywhere;
+}
+
+.profile .status-group{
+  grid-area:status;
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:8px;
+  min-width:0;
+}
+.profile .status{
+  display:flex;flex-direction:column;justify-content:center;
+  width:100%;min-width:0;min-height:50px;padding:8px 10px;
+  border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  white-space:normal;text-align:left;
+}
+.profile .status .s-label{font-size:9px;letter-spacing:.075em;line-height:1.2}
+.profile .status .s-value{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+
+.profile .report-count{
+  grid-area:reports;
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;
+  min-width:0;padding:7px 12px;
+  border:1px solid rgba(248,113,113,.55);border-left:3px solid #ef4444;border-radius:10px;
+  background:linear-gradient(90deg,rgba(220,38,38,.42),rgba(220,38,38,.20));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 14px rgba(239,68,68,.25);
+}
+.report-count-label{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#fecaca}
+.report-count-label .rc-icon{width:16px;height:16px;flex:none;color:#fca5a5;filter:drop-shadow(0 0 4px rgba(239,68,68,.7))}
+.profile .report-count strong{font-size:17px;line-height:1.05;color:#fff;text-shadow:0 0 10px rgba(239,68,68,.6);font-variant-numeric:tabular-nums}
+
+.profile-stamp{grid-area:stamp;display:flex;align-items:center;justify-content:center;min-width:0}
+.profile .stamp{
+  position:static;display:block;
+  width:136px;height:136px;max-width:100%;
+  transform:rotate(-12deg);opacity:.4;
+}
+.profile .stamp-img{object-fit:contain;opacity:.9}
+/* fix: the display:block above was overriding the [hidden] attribute, showing a broken image */
+.profile .stamp[hidden]{display:none}
+
+@media(max-width:640px){
+  .panel-body > .profile{padding:18px 16px;gap:10px}
+  .profile-heading .avatar{width:100px;height:100px;font-size:30px}
+  .profile .stamp{width:120px;height:120px}
+}
+@media(max-width:380px){
+  .panel-body > .profile{padding:14px 12px;gap:8px}
+  .profile-heading .avatar{width:84px;height:84px;font-size:26px}
+  .profile-heading .name{font-size:18px}
+  .profile-heading .username{font-size:12px}
+  .profile .status{padding:6px 7px;min-height:42px}
+  .profile .status .s-label{font-size:8px}
+  .profile .status .s-value{font-size:10px}
+  .profile .stamp{width:100px;height:100px}
+}
+
+</style>
+</head>
+<body>
+  <canvas id="flagCanvas" aria-hidden="true"></canvas>
+  <img id="flagSrc" alt="" hidden src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1235 650%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23000%22 stop-opacity=%22.28%22/%3E%3Cstop offset=%22.12%22 stop-color=%22%23fff%22 stop-opacity=%22.12%22/%3E%3Cstop offset=%22.25%22 stop-color=%22%23000%22 stop-opacity=%22.22%22/%3E%3Cstop offset=%22.38%22 stop-color=%22%23fff%22 stop-opacity=%22.14%22/%3E%3Cstop offset=%22.52%22 stop-color=%22%23000%22 stop-opacity=%22.24%22/%3E%3Cstop offset=%22.66%22 stop-color=%22%23fff%22 stop-opacity=%22.12%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%23000%22 stop-opacity=%22.22%22/%3E%3Cstop offset=%22.92%22 stop-color=%22%23fff%22 stop-opacity=%22.1%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221235%22 height=%22650%22 fill=%22%23fff%22/%3E%3Crect y=%220%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22100%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22200%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22300%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22400%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22500%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect y=%22600%22 width=%221235%22 height=%2250%22 fill=%22%23b22234%22/%3E%3Crect width=%22494%22 height=%22350%22 fill=%22%233c3b6e%22/%3E%3Cpolygon points=%2241.2,16.0 45.5,29.1 59.3,29.1 48.1,37.2 52.4,50.4 41.2,42.3 30.0,50.4 34.3,37.2 23.1,29.1 36.9,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22123.5,16.0 127.8,29.1 141.6,29.1 130.4,37.2 134.7,50.4 123.5,42.3 112.3,50.4 116.6,37.2 105.4,29.1 119.2,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22205.8,16.0 210.1,29.1 223.9,29.1 212.7,37.2 217.0,50.4 205.8,42.3 194.6,50.4 198.9,37.2 187.7,29.1 201.5,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22288.1,16.0 292.4,29.1 306.2,29.1 295.0,37.2 299.3,50.4 288.1,42.3 276.9,50.4 281.2,37.2 270.0,29.1 283.8,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22370.4,16.0 374.7,29.1 388.5,29.1 377.3,37.2 381.6,50.4 370.4,42.3 359.2,50.4 363.5,37.2 352.3,29.1 366.1,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22452.7,16.0 457.0,29.1 470.8,29.1 459.6,37.2 463.9,50.4 452.7,42.3 441.5,50.4 445.8,37.2 434.6,29.1 448.4,29.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2282.3,51.0 86.6,64.1 100.4,64.1 89.2,72.2 93.5,85.4 82.3,77.3 71.1,85.4 75.4,72.2 64.2,64.1 78.0,64.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22164.6,51.0 168.9,64.1 182.7,64.1 171.5,72.2 175.8,85.4 164.6,77.3 153.4,85.4 157.7,72.2 146.5,64.1 160.3,64.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22246.9,51.0 251.2,64.1 265.0,64.1 253.8,72.2 258.1,85.4 246.9,77.3 235.7,85.4 240.0,72.2 228.8,64.1 242.6,64.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22329.2,51.0 333.5,64.1 347.3,64.1 336.1,72.2 340.4,85.4 329.2,77.3 318.0,85.4 322.3,72.2 311.1,64.1 324.9,64.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22411.5,51.0 415.8,64.1 429.6,64.1 418.4,72.2 422.7,85.4 411.5,77.3 400.3,85.4 404.6,72.2 393.4,64.1 407.2,64.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2241.2,86.0 45.5,99.1 59.3,99.1 48.1,107.2 52.4,120.4 41.2,112.3 30.0,120.4 34.3,107.2 23.1,99.1 36.9,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22123.5,86.0 127.8,99.1 141.6,99.1 130.4,107.2 134.7,120.4 123.5,112.3 112.3,120.4 116.6,107.2 105.4,99.1 119.2,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22205.8,86.0 210.1,99.1 223.9,99.1 212.7,107.2 217.0,120.4 205.8,112.3 194.6,120.4 198.9,107.2 187.7,99.1 201.5,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22288.1,86.0 292.4,99.1 306.2,99.1 295.0,107.2 299.3,120.4 288.1,112.3 276.9,120.4 281.2,107.2 270.0,99.1 283.8,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22370.4,86.0 374.7,99.1 388.5,99.1 377.3,107.2 381.6,120.4 370.4,112.3 359.2,120.4 363.5,107.2 352.3,99.1 366.1,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22452.7,86.0 457.0,99.1 470.8,99.1 459.6,107.2 463.9,120.4 452.7,112.3 441.5,120.4 445.8,107.2 434.6,99.1 448.4,99.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2282.3,121.0 86.6,134.1 100.4,134.1 89.2,142.2 93.5,155.4 82.3,147.3 71.1,155.4 75.4,142.2 64.2,134.1 78.0,134.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22164.6,121.0 168.9,134.1 182.7,134.1 171.5,142.2 175.8,155.4 164.6,147.3 153.4,155.4 157.7,142.2 146.5,134.1 160.3,134.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22246.9,121.0 251.2,134.1 265.0,134.1 253.8,142.2 258.1,155.4 246.9,147.3 235.7,155.4 240.0,142.2 228.8,134.1 242.6,134.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22329.2,121.0 333.5,134.1 347.3,134.1 336.1,142.2 340.4,155.4 329.2,147.3 318.0,155.4 322.3,142.2 311.1,134.1 324.9,134.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22411.5,121.0 415.8,134.1 429.6,134.1 418.4,142.2 422.7,155.4 411.5,147.3 400.3,155.4 404.6,142.2 393.4,134.1 407.2,134.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2241.2,156.0 45.5,169.1 59.3,169.1 48.1,177.2 52.4,190.4 41.2,182.3 30.0,190.4 34.3,177.2 23.1,169.1 36.9,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22123.5,156.0 127.8,169.1 141.6,169.1 130.4,177.2 134.7,190.4 123.5,182.3 112.3,190.4 116.6,177.2 105.4,169.1 119.2,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22205.8,156.0 210.1,169.1 223.9,169.1 212.7,177.2 217.0,190.4 205.8,182.3 194.6,190.4 198.9,177.2 187.7,169.1 201.5,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22288.1,156.0 292.4,169.1 306.2,169.1 295.0,177.2 299.3,190.4 288.1,182.3 276.9,190.4 281.2,177.2 270.0,169.1 283.8,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22370.4,156.0 374.7,169.1 388.5,169.1 377.3,177.2 381.6,190.4 370.4,182.3 359.2,190.4 363.5,177.2 352.3,169.1 366.1,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22452.7,156.0 457.0,169.1 470.8,169.1 459.6,177.2 463.9,190.4 452.7,182.3 441.5,190.4 445.8,177.2 434.6,169.1 448.4,169.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2282.3,191.0 86.6,204.1 100.4,204.1 89.2,212.2 93.5,225.4 82.3,217.3 71.1,225.4 75.4,212.2 64.2,204.1 78.0,204.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22164.6,191.0 168.9,204.1 182.7,204.1 171.5,212.2 175.8,225.4 164.6,217.3 153.4,225.4 157.7,212.2 146.5,204.1 160.3,204.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22246.9,191.0 251.2,204.1 265.0,204.1 253.8,212.2 258.1,225.4 246.9,217.3 235.7,225.4 240.0,212.2 228.8,204.1 242.6,204.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22329.2,191.0 333.5,204.1 347.3,204.1 336.1,212.2 340.4,225.4 329.2,217.3 318.0,225.4 322.3,212.2 311.1,204.1 324.9,204.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22411.5,191.0 415.8,204.1 429.6,204.1 418.4,212.2 422.7,225.4 411.5,217.3 400.3,225.4 404.6,212.2 393.4,204.1 407.2,204.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2241.2,226.0 45.5,239.1 59.3,239.1 48.1,247.2 52.4,260.4 41.2,252.3 30.0,260.4 34.3,247.2 23.1,239.1 36.9,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22123.5,226.0 127.8,239.1 141.6,239.1 130.4,247.2 134.7,260.4 123.5,252.3 112.3,260.4 116.6,247.2 105.4,239.1 119.2,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22205.8,226.0 210.1,239.1 223.9,239.1 212.7,247.2 217.0,260.4 205.8,252.3 194.6,260.4 198.9,247.2 187.7,239.1 201.5,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22288.1,226.0 292.4,239.1 306.2,239.1 295.0,247.2 299.3,260.4 288.1,252.3 276.9,260.4 281.2,247.2 270.0,239.1 283.8,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22370.4,226.0 374.7,239.1 388.5,239.1 377.3,247.2 381.6,260.4 370.4,252.3 359.2,260.4 363.5,247.2 352.3,239.1 366.1,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22452.7,226.0 457.0,239.1 470.8,239.1 459.6,247.2 463.9,260.4 452.7,252.3 441.5,260.4 445.8,247.2 434.6,239.1 448.4,239.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2282.3,261.0 86.6,274.1 100.4,274.1 89.2,282.2 93.5,295.4 82.3,287.3 71.1,295.4 75.4,282.2 64.2,274.1 78.0,274.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22164.6,261.0 168.9,274.1 182.7,274.1 171.5,282.2 175.8,295.4 164.6,287.3 153.4,295.4 157.7,282.2 146.5,274.1 160.3,274.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22246.9,261.0 251.2,274.1 265.0,274.1 253.8,282.2 258.1,295.4 246.9,287.3 235.7,295.4 240.0,282.2 228.8,274.1 242.6,274.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22329.2,261.0 333.5,274.1 347.3,274.1 336.1,282.2 340.4,295.4 329.2,287.3 318.0,295.4 322.3,282.2 311.1,274.1 324.9,274.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22411.5,261.0 415.8,274.1 429.6,274.1 418.4,282.2 422.7,295.4 411.5,287.3 400.3,295.4 404.6,282.2 393.4,274.1 407.2,274.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2241.2,296.0 45.5,309.1 59.3,309.1 48.1,317.2 52.4,330.4 41.2,322.3 30.0,330.4 34.3,317.2 23.1,309.1 36.9,309.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22123.5,296.0 127.8,309.1 141.6,309.1 130.4,317.2 134.7,330.4 123.5,322.3 112.3,330.4 116.6,317.2 105.4,309.1 119.2,309.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22205.8,296.0 210.1,309.1 223.9,309.1 212.7,317.2 217.0,330.4 205.8,322.3 194.6,330.4 198.9,317.2 187.7,309.1 201.5,309.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22288.1,296.0 292.4,309.1 306.2,309.1 295.0,317.2 299.3,330.4 288.1,322.3 276.9,330.4 281.2,317.2 270.0,309.1 283.8,309.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22370.4,296.0 374.7,309.1 388.5,309.1 377.3,317.2 381.6,330.4 370.4,322.3 359.2,330.4 363.5,317.2 352.3,309.1 366.1,309.1%22 fill=%22%23fff%22/%3E%3Cpolygon points=%22452.7,296.0 457.0,309.1 470.8,309.1 459.6,317.2 463.9,330.4 452.7,322.3 441.5,330.4 445.8,317.2 434.6,309.1 448.4,309.1%22 fill=%22%23fff%22/%3E%3Crect width=%221235%22 height=%22650%22 fill=%22url%28%23f%29%22/%3E%3C/svg%3E">
+  <h1 class="page-title"><span class="t-text">PANEL SDHDSJJJSKSDA DASDA</span><span class="t-sub" aria-hidden="true">★★★★★★★</span></h1>
+  <div class="stage" id="stage">
+  <div class="panel">
+    <div class="panel-body">
+    <div class="profile">
+      <div class="profile-heading">
+        <div class="avatar" id="avatar">JD</div>
+        <div class="identity identity-card">
+          <h2 class="name" id="name">John Doe</h2>
+          <p class="username" id="username">@johndoe</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <div class="status" id="statusBadge">
+          <span class="s-label">Status</span>
+          <span class="s-value"><span class="dot"></span><span id="status">Reported Account</span></span>
+        </div>
+        <div class="status current">
+          <span class="s-label">Current Status</span>
+          <span class="s-value"><span class="dot"></span><span id="currentStatus">Under Investigation</span></span>
+        </div>
+      </div>
+      <div class="report-count">
+        <span class="report-count-label"><svg class="rc-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 14.6 13.2H1.4z"/><path d="M8 6.2v3.2"/><circle cx="8" cy="11.3" r=".5" fill="currentColor"/></svg>Report Counts</span>
+        <strong>217</strong>
+      </div>
+      <div class="profile-stamp">
+        <img class="stamp stamp-img" id="stampImg" alt="" hidden>
+        <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+          <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text font-size="17"><textPath href="#ring" startOffset="50%" text-anchor="middle" id="stampRing">SDC</textPath></text>
+          <text x="100" y="112" text-anchor="middle" font-size="34" letter-spacing=".08em">SDC</text>
+        </svg>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="stats">
+      <div class="stat deposit">
+        <div class="label">
+          <span class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9"/><path d="m4.5 7.5 3.5 3.5 3.5-3.5"/><path d="M3 14h10"/></svg></span>
+          Total Amount Need to Deposit
+        </div>
+        <div class="metric-container deposit-metric">
+          <div class="metric-caption">Total Amount Need to Deposit <span class="cap-icon cap-deposit"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h7.5v2"/><path d="M2.5 4.5V12A1.5 1.5 0 0 0 4 13.5h8.5A1 1 0 0 0 13.5 12.5V6.5a1 1 0 0 0-1-1H4a1.5 1.5 0 0 1-1.5-1z"/><circle cx="10.8" cy="9.5" r=".7" fill="currentColor"/></svg></span></div>
+          <div class="value" id="deposit">$8,400.00</div>
+        </div>
+        <div class="wallet-container">
+          <div class="wallet-caption">Wallet AID <span class="cap-icon cap-bank"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 6 8 2.2 14.2 6z"/><path d="M3.5 7.5v4M6.5 7.5v4M9.5 7.5v4M12.5 7.5v4"/><path d="M2 13.5h12"/></svg></span></div>
+          <div class="wallet-id" id="walletAid">RG</div>
+        </div>
+        <div class="wallet-options">
+          <span class="w-label">Wallet AID Options:</span>
+          <div class="chips" id="walletOptions"></div>
+        </div>
+        <div class="w-hint">Tap an option to read what it means.</div>
+      </div>
+      <div class="stat refund">
+        <div class="label">
+          <span class="icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h8a2.5 2.5 0 0 1 0 5H8"/><path d="M6 5 3 8l3 3"/></svg></span>
+          Total Refund
+        </div>
+        <div class="metric-container refund-metric">
+          <div class="metric-caption">Total Refund <span class="cap-icon cap-refund"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 0 1 0 5H8"/><path d="M6 5 3 8l3 3"/></svg></span></div>
+          <div class="value" id="refund">$1,250.00</div>
+          <div class="refund-note" id="refundNote">Demo refund information</div>
+        </div>
+        <div class="progress">
+          <div class="p-head"><span class="p-label">IT System Progress</span><span class="p-pct" id="progressPct">65%</span></div>
+          <div class="p-track" role="progressbar" aria-label="IT System Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" id="progressBar">
+            <div class="p-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <svg class="beam" id="beam" aria-hidden="true">
+    <defs>
+      <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e6fcff" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#67e8f9" stop-opacity=".07"/>
+      </linearGradient>
+    </defs>
+    <polygon id="beamFill" class="b-fill" fill="url(#beamGrad)" points="0,0 0,0 0,0"/>
+    <line id="beamL1" class="b-line" pathLength="1" x1="0" y1="0" x2="0" y2="0"/>
+    <line id="beamL2" class="b-line" pathLength="1" x1="0" y1="0" x2="0" y2="0"/>
+    <circle id="beamR1" class="b-ring" r="9" cx="0" cy="0"/>
+    <circle id="beamR2" class="b-ring r2" r="9" cx="0" cy="0"/>
+    <circle class="b-dot" r="3"><animateMotion id="beamM1" dur="1.7s" repeatCount="indefinite" path="M0,0 L0,0"/></circle>
+    <circle class="b-dot" r="3"><animateMotion id="beamM2" dur="1.7s" begin="0.85s" repeatCount="indefinite" path="M0,0 L0,0"/></circle>
+  </svg>
+  <section class="holo" id="holo" role="dialog" aria-labelledby="aboutTitle" aria-hidden="true">
+    <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
+    <div class="holo-scan"></div>
+    <div class="holo-head">
+      <div>
+        <p class="holo-eyebrow"><span class="live"></span>Wallet AID Option</p>
+        <h2 class="holo-title" id="aboutTitle"></h2>
+      </div>
+      <button class="holo-close" id="aboutClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="holo-body" id="aboutBody"></div>
+    <div class="holo-foot">SDC // Secure channel &bull; Verified</div>
+  </section>
+  </div>
+
+  <div class="panel editor-card">
+  <button class="ed-toggle" id="edToggle" type="button" aria-expanded="true" aria-controls="editor"><span>Customize</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
+  <div class="editor" id="editor">
+    <div class="fields">
+    <div class="field">
+      <label for="nameInput">Name</label>
+      <input id="nameInput" type="text" placeholder="Full name" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="usernameInput">Username</label>
+      <input id="usernameInput" type="text" placeholder="username (without @)" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="depositInput">Total Amount Need to Deposit</label>
+      <input id="depositInput" type="text" inputmode="decimal" placeholder="8400.00" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="refundInput">Total Refund</label>
+      <input id="refundInput" type="text" inputmode="decimal" placeholder="1250.00" autocomplete="off">
+    </div>
+    <div class="field wide">
+      <label for="refundNoteInput">Short text below refund</label>
+      <input id="refundNoteInput" type="text" maxlength="90" placeholder="e.g. Demo refund information" autocomplete="off">
+    </div>
+    <div class="field wide">
+      <label id="walletPickerLabel">Wallet AID Options (pick one)</label>
+      <div class="picker" id="walletPicker" role="radiogroup" aria-labelledby="walletPickerLabel"></div>
+    </div>
+    <div class="field wide">
+      <label for="avatarInput">Avatar image address</label>
+      <input id="avatarInput" type="url" placeholder="https://example.com/photo.jpg" autocomplete="off">
+    </div>
+    <div class="field wide">
+      <label for="stampInput">Stamp image address</label>
+      <input id="stampInput" type="url" placeholder="https://example.com/stamp.png" autocomplete="off">
+    </div>
+    <div class="field wide">
+      <label for="progressSlider">IT System Progress (%)</label>
+      <div class="slider-row">
+        <input id="progressSlider" type="range" min="0" max="100" step="1" aria-label="Adjust IT System Progress">
+        <input id="progressInput" type="number" min="0" max="100" step="1" placeholder="0–100" aria-label="IT System Progress percent">
+      </div>
+    </div>
+    <div class="field wide progress-toggle-row">
+      <div class="toggle-copy">
+        <span class="toggle-title">Percentage bar</span>
+        <span class="toggle-description">Show or hide the progress indicator on the panel</span>
+      </div>
+      <label class="switch-control" for="progressVisibility" aria-label="Show percentage bar">
+        <input id="progressVisibility" type="checkbox" checked>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span class="switch-state" id="progressVisibilityState">ON</span>
+      </label>
+    </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="applyBtn" type="button">Apply</button>
+      <button id="removeBtn" type="button">Remove photo</button>
+      <button id="resetStampBtn" type="button">Reset stamp</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+  </div>
+  <div class="about-scrim" id="aboutScrim"></div>
+  <script>
+    // Edit these values (name, username and avatar can also be edited from the card at the bottom)
+    const user = { username:"johndoe", name:"John Doe", refund:1250, refundNote:"Demo refund information", deposit:8400, avatarUrl:"", stampUrl:"", itProgress:65, status:"Reported Account", currentStatus:"Under Investigation", walletAid:"RG", };
+    const fmt = n => "$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById("username").textContent = "@" + user.username;
+    document.getElementById("name").textContent = user.name;
+    document.getElementById("status").textContent = user.status;
+    document.getElementById("currentStatus").textContent = user.currentStatus;
+    document.getElementById("stampRing").textContent = ("SDC \u2022 " + user.currentStatus + " \u2022").toUpperCase();
+    const WALLET_CHOICES = ["RG","SWC","REMIT","SITE DEPOSIT"];
+    // Edit these paragraphs to match what each option really means for your case.
+    const WALLET_INFO = {
+      "RG": [
+        "RG is one of the wallet AID options for this deposit. Choosing it means the Total Amount Need to Deposit goes through the RG route, and the Wallet AID shown above is the reference to use for it.",
+        "Each option works as its own route, so the wallet reference, the way the amount is sent and the confirmation step can differ from one option to the next. Sending through a route that doesn’t match the account can delay the deposit.",
+        "Before sending anything, check that RG is the option you were given for this account, and keep the confirmation so the deposit can be matched back to the case."
+      ],
+      "SWC": [
+        "SWC is another wallet AID option. It is a separate route from RG, so picking it changes which wallet reference is tied to the deposit for this account.",
+        "Think of it as the channel that carries the Total Amount Need to Deposit. The amount stays the same, but how it is received and recorded depends on the channel that was chosen.",
+        "If you switch from another option to SWC, make sure the Wallet AID shown above updates too, and don’t reuse a reference from a different option."
+      ],
+      "REMIT": [
+        "REMIT is short for remittance, which means money sent from one person or party to another, usually as a transfer to a wallet or account.",
+        "With this option the deposit is treated as a transfer, so it is sent to the Wallet AID shown above and then recorded against the account once it arrives.",
+        "Transfers like this can take some time to show up, so keep the transfer receipt or reference number until the deposit is confirmed."
+      ],
+      "SITE DEPOSIT": [
+        "SITE DEPOSIT means the amount is paid straight into the site’s own account or wallet, rather than being sent on through a transfer service.",
+        "Because it goes directly to the site, the Wallet AID shown above is the destination for the payment, and it is usually matched to the account faster than a transfer.",
+        "As with the other options, keep the receipt and confirm the payment was recorded against the correct account."
+      ]
+    };
+    const chips = document.getElementById("walletOptions");
+    function renderWallet(){
+      document.getElementById("walletAid").textContent = user.walletAid || "\u2014";
+      chips.innerHTML = "";
+      WALLET_CHOICES.forEach(o => {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.className = "chip" + (o === user.walletAid ? " active" : "");
+        c.textContent = o;
+        c.setAttribute("aria-label", "About " + o);
+        c.addEventListener("click", () => openAbout(o, c));
+        chips.appendChild(c);
+      });
+      if (openOpt !== null) {
+        const c = [...chips.children].find(x => x.textContent === openOpt);
+        if (c) { openChip = c; c.classList.add("firing"); drawBeam(false); }
+      }
+    }
+    // ===== Info container: beam from the chip to a side container =====
+    const stage = document.getElementById("stage");
+    const holo = document.getElementById("holo");
+    const beam = document.getElementById("beam");
+    const aboutScrim = document.getElementById("aboutScrim");
+    const aboutTitle = document.getElementById("aboutTitle");
+    const aboutBody = document.getElementById("aboutBody");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const GAP = 40, EDGE = 16, MIN_W = 270, MAX_W = 360;
+    let openOpt = null, openChip = null, mode = "beam", shift = 0, twToken = 0;
+
+    // ambient floating motes inside the container
+    for (let i = 0; i < 10; i++) {
+      const m = document.createElement("b");
+      m.className = "mote";
+      m.style.left = (Math.random() * 96 + 2) + "%";
+      m.style.animationDuration = (4 + Math.random() * 5) + "s";
+      m.style.animationDelay = (-Math.random() * 8) + "s";
+      holo.appendChild(m);
+    }
+
+    function computeLayout(){
+      const vw = document.documentElement.clientWidth;
+      const avail = vw - stage.offsetWidth - EDGE * 2 - GAP;
+      const hw = Math.min(MAX_W, avail);
+      if (hw >= MIN_W) {
+        mode = "beam"; shift = (GAP + hw) / 2;
+        holo.style.setProperty("--hw", hw + "px");
+        holo.style.setProperty("--gap", GAP + "px");
+      } else { mode = "sheet"; shift = 0; }
+    }
+    function applyLayout(){
+      holo.classList.toggle("sheet", mode === "sheet");
+      stage.classList.toggle("open", mode === "beam");
+      stage.style.left = (mode === "beam" ? -shift : 0) + "px";
+      aboutScrim.classList.toggle("open", mode === "sheet");
+    }
+    const $ = id => document.getElementById(id);
+    function fitHolo(){
+      // top stays level with the panel; the container grows downward to fit its text
+      holo.style.top = mode === "beam" ? "-10px" : "";
+    }
+    function drawBeam(replay){
+      if (mode !== "beam" || !openChip || !openChip.isConnected) { beam.classList.remove("on"); return; }
+      const s = stage.getBoundingClientRect(), c = openChip.getBoundingClientRect();
+      const ox = c.left - s.left + c.width / 2, oy = c.top - s.top + c.height / 2;
+      const hx = holo.offsetLeft, ht = holo.offsetTop, hb = ht + holo.offsetHeight;
+      $("beamFill").setAttribute("points", ox + "," + oy + " " + hx + "," + ht + " " + hx + "," + hb);
+      const g = $("beamGrad"); g.setAttribute("x1", ox); g.setAttribute("y1", oy); g.setAttribute("x2", hx); g.setAttribute("y2", oy);
+      [["beamL1", ht], ["beamL2", hb]].forEach(([id, ty]) => {
+        const l = $(id); l.setAttribute("x1", ox); l.setAttribute("y1", oy); l.setAttribute("x2", hx); l.setAttribute("y2", ty);
+      });
+      ["beamR1", "beamR2"].forEach(id => { $(id).setAttribute("cx", ox); $(id).setAttribute("cy", oy); });
+      $("beamM1").setAttribute("path", "M" + ox + "," + oy + " L" + hx + "," + ht);
+      $("beamM2").setAttribute("path", "M" + ox + "," + oy + " L" + hx + "," + hb);
+      if (replay) { beam.classList.remove("on"); void beam.getBoundingClientRect(); }
+      beam.classList.add("on");
+    }
+    function sparks(){
+      if (reducedMotion || mode !== "beam" || !openChip) return;
+      const s = stage.getBoundingClientRect(), c = openChip.getBoundingClientRect();
+      const x = c.left - s.left + c.width / 2, y = c.top - s.top + c.height / 2;
+      for (let i = 0; i < 18; i++) {
+        const sp = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 28 + Math.random() * 56;
+        sp.className = "spark";
+        sp.style.cssText = "left:" + x + "px;top:" + y + "px;--dx:" + Math.cos(a) * d + "px;--dy:" + Math.sin(a) * d + "px";
+        sp.addEventListener("animationend", () => sp.remove());
+        stage.appendChild(sp);
+      }
+    }
+    function typeParas(paras, delay){
+      const token = ++twToken;
+      aboutBody.innerHTML = ""; aboutBody.scrollTop = 0;
+      const els = paras.map(t => {
+        const p = document.createElement("p"), a = document.createElement("span"), b = document.createElement("span");
+        a.className = "t"; b.className = "r"; b.textContent = t; p.append(a, b); aboutBody.appendChild(p); return p;
+      });
+      if (reducedMotion) { els.forEach((p, i) => { p.firstChild.textContent = paras[i]; p.lastChild.textContent = ""; }); return; }
+      let i = 0, pos = 0;
+      function step(){
+        if (token !== twToken) return;
+        const p = els[i], t = paras[i];
+        pos = Math.min(t.length, pos + 5);
+        p.firstChild.textContent = t.slice(0, pos); p.lastChild.textContent = t.slice(pos);
+        els.forEach(e => e.classList.remove("typing")); p.classList.add("typing");
+        if (pos >= t.length) {
+          i++; pos = 0;
+          if (i >= els.length) { p.classList.remove("typing"); return; }
+          setTimeout(() => requestAnimationFrame(step), 140); return;
+        }
+        requestAnimationFrame(step);
+      }
+      setTimeout(() => requestAnimationFrame(step), delay);
+    }
+    function setFiring(chip){
+      document.querySelectorAll("button.chip.firing").forEach(c => c.classList.remove("firing"));
+      if (chip) chip.classList.add("firing");
+    }
+    function openAbout(opt, trigger){
+      const paras = WALLET_INFO[opt];
+      if (!paras) return;
+      if (openOpt === opt) { closeAbout(); return; }
+      const wasOpen = openOpt !== null;
+      openOpt = opt; openChip = trigger || null;
+      computeLayout(); applyLayout();
+      aboutTitle.textContent = "About " + opt;
+      aboutTitle.classList.remove("glitch"); void aboutTitle.offsetWidth; aboutTitle.classList.add("glitch");
+      setFiring(openChip);
+      holo.classList.add("open"); holo.setAttribute("aria-hidden", "false");
+      typeParas(paras, wasOpen ? 250 : (mode === "beam" ? 750 : 400));
+      fitHolo(); drawBeam(true); sparks();
+      if (mode === "sheet") document.getElementById("aboutClose").focus({preventScroll:true});
+    }
+    function closeAbout(){
+      if (openOpt === null) return;
+      const trigger = openChip;
+      openOpt = null; openChip = null; twToken++;
+      holo.classList.remove("open"); holo.setAttribute("aria-hidden", "true");
+      stage.classList.remove("open"); stage.style.left = "0px";
+      aboutScrim.classList.remove("open");
+      beam.classList.remove("on"); setFiring(null);
+      if (trigger && trigger.isConnected) trigger.focus({preventScroll:true});
+    }
+    document.getElementById("aboutClose").addEventListener("click", closeAbout);
+    aboutScrim.addEventListener("click", closeAbout);
+    document.addEventListener("click", e => {
+      if (openOpt === null) return;
+      if (holo.contains(e.target) || e.target.closest("button.chip")) return;
+      closeAbout();
+    });
+    window.addEventListener("resize", () => {
+      if (openOpt === null) return;
+      computeLayout(); applyLayout(); fitHolo(); drawBeam(false);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && openOpt !== null) closeAbout(); });
+    function renderMoney(){
+      document.getElementById("refund").textContent = fmt(user.refund);
+      document.getElementById("refundNote").textContent = user.refundNote;
+      document.getElementById("refundNote").hidden = !user.refundNote.trim();
+      document.getElementById("deposit").textContent = fmt(user.deposit);
+    }
+    renderWallet(); renderMoney();
+
+    // customization: deposit / refund / wallet AID / option picker
+    const depositInput = document.getElementById("depositInput");
+    const refundInput = document.getElementById("refundInput");
+    const picker = document.getElementById("walletPicker");
+    depositInput.value = user.deposit;
+    refundInput.value = user.refund;
+    const refundNoteInput = document.getElementById("refundNoteInput");
+    refundNoteInput.value = user.refundNote;
+    const pickerBtns = WALLET_CHOICES.map(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o; b.setAttribute("role", "radio");
+      b.addEventListener("click", () => { user.walletAid = o; syncPicker(); renderWallet(); });
+      picker.appendChild(b);
+      return b;
+    });
+    function syncPicker(){ pickerBtns.forEach(b => b.setAttribute("aria-checked", b.textContent === user.walletAid)); }
+    syncPicker();
+    const parseAmount = v => { const t = v.replace(/[$,\s]/g, ""); return t !== "" && isFinite(Number(t)) && Number(t) >= 0 ? Math.round(Number(t) * 100) / 100 : null; };
+    const av = document.getElementById("avatar");
+    const editor = document.getElementById("editor");
+    const input = document.getElementById("avatarInput");
+    input.value = user.avatarUrl || "";
+    const msg = document.getElementById("msg");
+    const initials = () => user.name.split(" ").map(w => w[0]).slice(0,2).join("").toUpperCase();
+
+    function showInitials(){ av.textContent = initials(); }
+    function showImage(url, onFail){
+      const img = new Image();
+      img.alt = "";
+      img.onload = () => { av.innerHTML = ""; av.appendChild(img); };
+      img.onerror = () => { if (onFail) onFail(); };
+      img.referrerPolicy = "no-referrer";
+      img.src = url;
+    }
+
+    if (user.avatarUrl) showImage(user.avatarUrl, showInitials); else showInitials();
+
+    const nameInput = document.getElementById("nameInput");
+    const usernameInput = document.getElementById("usernameInput");
+    nameInput.value = user.name;
+    usernameInput.value = user.username;
+
+    const stampInput = document.getElementById("stampInput");
+    const stampSvg = document.querySelector("svg.stamp");
+    const stampImg = document.getElementById("stampImg");
+    stampInput.value = user.stampUrl || "";
+
+    function showDefaultStamp(){ stampImg.hidden = true; stampImg.removeAttribute("src"); stampSvg.style.display = ""; }
+    function showStampImage(url, onFail){
+      const t = new Image();
+      t.referrerPolicy = "no-referrer";
+      t.onload = () => { stampImg.src = url; stampImg.hidden = false; stampSvg.style.display = "none"; };
+      t.onerror = () => { if (onFail) onFail(); };
+      t.src = url;
+    }
+    if (user.stampUrl) showStampImage(user.stampUrl, showDefaultStamp);
+
+    const progressInput = document.getElementById("progressInput");
+    const progressSlider = document.getElementById("progressSlider");
+    function setProgress(v){
+      const n = Math.max(0, Math.min(100, Math.round(v)));
+      document.getElementById("progressFill").style.width = n + "%";
+      document.getElementById("progressPct").textContent = n + "%";
+      document.getElementById("progressBar").setAttribute("aria-valuenow", n);
+      progressInput.value = n;
+      progressSlider.value = n;
+      user.itProgress = n;
+    }
+    setProgress(user.itProgress);
+    const progressSection = document.querySelector(".progress");
+    const progressVisibility = document.getElementById("progressVisibility");
+    const progressVisibilityState = document.getElementById("progressVisibilityState");
+    function setProgressVisibility(show){
+      progressSection.classList.toggle("is-hidden", !show);
+      progressVisibility.checked = show;
+      progressVisibilityState.textContent = show ? "ON" : "OFF";
+      user.showProgress = show;
+    }
+    setProgressVisibility(true);
+    progressVisibility.addEventListener("change", () => setProgressVisibility(progressVisibility.checked));
+    progressSlider.addEventListener("input", () => setProgress(Number(progressSlider.value)));
+    progressInput.addEventListener("input", () => {
+      const v = progressInput.value.trim();
+      if (v !== "" && !isNaN(Number(v))) {
+        const n = Math.max(0, Math.min(100, Math.round(Number(v))));
+        document.getElementById("progressFill").style.width = n + "%";
+        document.getElementById("progressPct").textContent = n + "%";
+        document.getElementById("progressBar").setAttribute("aria-valuenow", n);
+        progressSlider.value = n; user.itProgress = n;
+      }
+    });
+
+    const isUrl = u => /^https?:\/\//i.test(u) || /^data:image\//i.test(u);
+    const addMsg = t => { msg.textContent = (msg.textContent + " " + t).trim(); };
+
+    function apply(){
+      const name = nameInput.value.trim();
+      const username = usernameInput.value.trim().replace(/^@+/, "");
+      if (!name) { msg.textContent = "Name can’t be empty."; return; }
+      if (!username) { msg.textContent = "Username can’t be empty."; return; }
+      user.name = name; user.username = username;
+      document.getElementById("name").textContent = name;
+      document.getElementById("username").textContent = "@" + username;
+      usernameInput.value = username;
+      msg.textContent = "";
+
+      const url = input.value.trim();
+      if (!url) { user.avatarUrl = ""; showInitials(); }
+      else if (!isUrl(url)) { addMsg("Avatar: enter a full address starting with https://."); }
+      else { user.avatarUrl = url; showImage(url, () => addMsg("Couldn’t load the avatar image. Check the address.")); }
+
+      const pv = progressInput.value.trim();
+      if (pv === "" || isNaN(Number(pv))) { addMsg("Progress: enter a number from 0 to 100."); }
+      else { setProgress(Number(pv)); }
+
+      const surl = stampInput.value.trim();
+      if (!surl) { user.stampUrl = ""; showDefaultStamp(); }
+      else if (!isUrl(surl)) { addMsg("Stamp: enter a full address starting with https://."); }
+      else { user.stampUrl = surl; showStampImage(surl, () => addMsg("Couldn’t load the stamp image. Check the address.")); }
+
+      const dep = parseAmount(depositInput.value);
+      if (dep === null) { addMsg("Deposit: enter an amount of 0 or more."); }
+      else { user.deposit = dep; depositInput.value = dep; }
+      const ref = parseAmount(refundInput.value);
+      if (ref === null) { addMsg("Refund: enter an amount of 0 or more."); }
+      else { user.refund = ref; refundInput.value = ref; }
+      user.refundNote = refundNoteInput.value.trim();
+      renderMoney();
+    }
+    document.getElementById("applyBtn").addEventListener("click", apply);
+    [nameInput, usernameInput, input, stampInput, progressInput, depositInput, refundInput, refundNoteInput].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") apply(); }));
+    document.getElementById("removeBtn").addEventListener("click", () => {
+      user.avatarUrl = ""; input.value = ""; msg.textContent = ""; showInitials();
+    });
+    document.getElementById("resetStampBtn").addEventListener("click", () => {
+      user.stampUrl = ""; stampInput.value = ""; msg.textContent = ""; showDefaultStamp();
+    });
+
+    // customization box: collapsible, starts collapsed on short screens so it never covers the panel
+    (function(){
+      const card = document.querySelector(".editor-card"), tg = document.getElementById("edToggle");
+      function set(c){ card.classList.toggle("collapsed", c); tg.setAttribute("aria-expanded", String(!c)); }
+      tg.addEventListener("click", () => set(!card.classList.contains("collapsed")));
+      if (window.innerHeight < 860 && window.innerWidth > 700) set(true);
+    })();
+  </script>
+  <script>
+  // waving flag background
+  (function(){
+    const cv=document.getElementById("flagCanvas"), ctx=cv.getContext("2d"), img=document.getElementById("flagSrc");
+    const off=document.createElement("canvas"), octx=off.getContext("2d");
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let W=0,H=0,dpr=1,raf=0,ready=false;
+    function resize(){
+      dpr=Math.min(window.devicePixelRatio||1,1.5);
+      W=Math.max(1,Math.round(window.innerWidth*dpr)); H=Math.max(1,Math.round(window.innerHeight*dpr));
+      cv.width=W; cv.height=H;
+      // pre-render flag, "cover"-fitted and a bit oversized so waves never reveal edges
+      const pad=1.14, ar=1235/650, s=Math.max(W/ar,H)*pad, fw=s*ar, fh=s;
+      off.width=Math.ceil(W); off.height=Math.ceil(H);
+      octx.clearRect(0,0,W,H);
+      octx.drawImage(img,(W-fw)/2,(H-fh)/2,fw,fh);
+      if(ready) draw(performance.now());
+    }
+    function draw(now){
+      const t=now/1000, strip=Math.max(2,Math.round(4*dpr));
+      const amp=H*0.03, k1=2*Math.PI/(W*0.55), k2=2*Math.PI/(W*0.23);
+      ctx.clearRect(0,0,W,H);
+      for(let x=0;x<W;x+=strip){
+        const ph=x*k1-t*1.5, ph2=x*k2-t*2.4;
+        const dy=(Math.sin(ph)*amp+Math.sin(ph2)*amp*0.28)*(0.35+0.65*Math.min(1,x/W+0.25));
+        const slope=Math.cos(ph)*k1*amp+Math.cos(ph2)*k2*amp*0.28; // for shading
+        ctx.drawImage(off,x,0,strip,H,x,dy,strip,H);
+        const sh=Math.max(-1,Math.min(1,slope*0.9));
+        ctx.fillStyle=sh>0?"rgba(0,0,0,"+(sh*0.28)+")":"rgba(255,255,255,"+(-sh*0.14)+")";
+        ctx.fillRect(x,0,strip,H);
+      }
+    }
+    function loop(now){ draw(now); raf=requestAnimationFrame(loop); }
+    function start(){
+      cancelAnimationFrame(raf);
+      if(reduce.matches||document.hidden){ draw(performance.now()); return; }
+      raf=requestAnimationFrame(loop);
+    }
+    function init(){ ready=true; resize(); start(); }
+    if(img.complete&&img.naturalWidth) init(); else img.addEventListener("load",init);
+    window.addEventListener("resize",resize);
+    document.addEventListener("visibilitychange",start);
+    reduce.addEventListener&&reduce.addEventListener("change",start);
+  })();
+  </script>
+</body>
+</html>
